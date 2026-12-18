@@ -1,0 +1,307 @@
+यहाँ Welcome ERA Sweets and Fast Food के लिए नया और अपडेटेड HTML कोड है। इसमें सबसे ऊपर बड़े अक्षरों में शानदार कलर कॉम्बिनेशन वाली हेडिंग, बाईं तरफ (Left) शाकाहारी, बीच में (Center) भोजन थाली (₹70/प्लेट), दाईं तरफ (Right) नॉन-वेज, और हर एक आइटम के साथ उसकी फोटो/आइकन लगाई गई है।
+
+Complete HTML Code (index.html)
+
+html
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome ERA Sweets and Fast Food</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 50%, #ffecb3 100%);
+            color: #2c2c2c;
+            padding: 15px;
+        }
+
+        /* Sabse Upar Bada Heading + Color Combination */
+        .main-header {
+            text-align: center;
+            background: linear-gradient(120deg, #8e0000 0%, #d32f2f 45%, #ff6f00 100%);
+            color: #ffffff;
+            padding: 32px 20px;
+            border-radius: 18px;
+            border: 4px solid #ffd54f;
+            box-shadow: 0 10px 25px rgba(183, 28, 28, 0.35);
+            margin-bottom: 25px;
+        }
+        .main-header h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #fffde7;
+            text-shadow: 3px 3px 0px #5d0000, 0 0 15px rgba(255, 213, 79, 0.6);
+        }
+        .header-subbar {
+            display: inline-block;
+            margin-top: 12px;
+            background: linear-gradient(90deg, #ffd54f, #ffb300);
+            color: #4a0e0e;
+            padding: 6px 22px;
+            border-radius: 30px;
+            font-weight: 800;
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        }
+
+        /* 3-Column Layout: Left (Shakahari), Center (Thali), Right (Non-Veg) */
+        .menu-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            max-width: 1280px;
+            margin: 0 auto;
+            align-items: stretch;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 310px;
+            background: #ffffff;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Section Top Banner Photo */
+        .banner-wrap {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            background: #ffe0b2;
+        }
+        .banner-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .section-title {
+            text-align: center;
+            padding: 12px 10px;
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Left: Shakahari Theme (Emerald Green) */
+        .veg-card {
+            border: 3px solid #2e7d32;
+        }
+        .veg-card .section-title {
+            background: linear-gradient(90deg, #1b5e20, #388e3c);
+        }
+
+        /* Center: Bhojan Thali Theme (Royal Saffron & Gold) */
+        .thali-card {
+            border: 3px solid #ef6c00;
+            background: #fffdf5;
+        }
+        .thali-card .section-title {
+            background: linear-gradient(90deg, #e65100, #fb8c00);
+        }
+
+        /* Right: Non-Veg Theme (Spicy Crimson Red) */
+        .nonveg-card {
+            border: 3px solid #c62828;
+        }
+        .nonveg-card .section-title {
+            background: linear-gradient(90deg, #8e0000, #d32f2f);
+        }
+
+        /* Item List with Individual Item Photo Badges */
+        .item-list {
+            list-style: none;
+            padding: 15px;
+            flex-grow: 1;
+        }
+        .item-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 10px;
+            margin-bottom: 8px;
+            border-radius: 12px;
+            background: #fafafa;
+            border: 1px solid #eeeeee;
+            transition: transform 0.15s ease, background 0.15s ease;
+        }
+        .item-row:hover {
+            transform: scale(1.02);
+            background: #fff8e1;
+        }
+        .item-pic {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.65rem;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+        }
+        .veg-pic { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); border: 1px solid #81c784; }
+        .sweet-pic { background: linear-gradient(135deg, #fff8e1, #ffe082); border: 1px solid #ffd54f; }
+        .thali-pic { background: linear-gradient(135deg, #fff3e0, #ffcc80); border: 1px solid #ffb74d; }
+        .nonveg-pic { background: linear-gradient(135deg, #ffebee, #ffcdd2); border: 1px solid #e57373; }
+
+        .item-num {
+            font-weight: 800;
+            color: #2e7d32;
+            min-width: 24px;
+            font-size: 1.05rem;
+        }
+        .item-name {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: #212121;
+        }
+        .item-sub {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #666;
+        }
+
+        /* Thali Rate Box */
+        .thali-rate {
+            margin: 10px 15px 18px 15px;
+            padding: 14px;
+            text-align: center;
+            background: linear-gradient(135deg, #ffd54f, #ff9800);
+            color: #4a0e0e;
+            border-radius: 14px;
+            border: 2px dashed #b71c1c;
+            box-shadow: 0 4px 12px rgba(239, 108, 0, 0.25);
+        }
+        .thali-rate .price {
+            font-size: 1.8rem;
+            font-weight: 900;
+            display: block;
+        }
+        .thali-rate .note {
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        @media (max-width: 600px) {
+            .main-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sabse Upar Badi Heading -->
+    <header class="main-header">
+        <h1>WELCOME ERA SWEETS AND FAST FOOD</h1>
+        <div class="header-subbar">✨ शुद्ध मिठाइयाँ • गरमा-गरम नाश्ता • स्पेशल भोजन थाली • लज़ीज़ नॉन-वेज ✨</div>
+    </header>
+
+    <!-- 3 Sections: Left (Shakahari), Center (Bhojan Thali), Right (Non-Veg) -->
+    <div class="menu-grid">
+
+        <!-- LEFT SIDE: SHAKAHARI -->
+        <section class="card veg-card">
+            <div class="banner-wrap">
+                <img src="https://wikimedia.org"
+                     alt="Samosa & Sweets"
+                     onerror="this.style.display='none'">
+            </div>
+            <h2 class="section-title">🟢 शाकाहारी (Shakahari)</h2>
+            <ul class="item-list">
+                <li class="item-row">
+                    <span class="item-num">1.</span>
+                    <div class="item-pic veg-pic">🥟</div>
+                    <div class="item-name">Samosa <span class="item-sub">गरमा-गरम समोसा</span></div>
+                </li>
+                <li class="item-row">
+                    <span class="item-num">2.</span>
+                    <div class="item-pic veg-pic">🧆</div>
+                    <div class="item-name">Bhajiya <span class="item-sub">कुरकुरा भजिया</span></div>
+                </li>
+                <li class="item-row">
+                    <span class="item-num">3.</span>
+                    <div class="item-pic veg-pic">🍲</div>
+                    <div class="item-name">Poha <span class="item-sub">स्पेशल पोहा</span></div>
+                </li>
+                <li class="item-row">
+                    <span class="item-num">4.</span>
+                    <div class="item-pic veg-pic">🍛</div>
+                    <div class="item-name">Puri Chola <span class="item-sub">पूड़ी छोला</span></div>
+                </li>
+                <li class="item-row">
+                    <span class="item-num">5.</span>
+                    <div class="item-pic veg-pic">🥔</div>
+                    <div class="item-name">Aloo Chap <span class="item-sub">आलू चॉप</span></div>
+                </li>
+                <li class="item-row">
+                    <span class="item-num">6.</span>
+                    <div class="item-pic veg-pic">🥪</div>
+                    <div class="item-name">Bread Chap <span class="item-sub">ब्रेड चॉप</span></div>
+                </li>
+                <li class="item-row">
+                    <span class="item-num">7.</span>
+                    <div class="item-pic sweet-pic">🍩</div>
+                    <div class="item-name">Gulab Jamun <span class="item-sub">रसीला गुलाब जामुन</span></div>
+                </li>
+                <li class="item-row">
+                    <span class="item-num">8.</span>
+                    <div class="item-pic sweet-pic">🥟</div>
+                    <div class="item-name">Gujiya <span class="item-sub">मावा गुजिया</span></div>
+                </li>
+                <li class="item-row">
+                    <span class="item-num">9.</span>
+                    <div class="item-pic sweet-pic">🟨</div>
+                    <div class="item-name">Barfi <span class="item-sub">खोया बर्फी</span></div>
+                </li>
+                <li class="item-row">
+                    <span class="item-num">10.</span>
+                    <div class="item-pic sweet-pic">⚪</div>
+                    <div class="item-name">Chena <span class="item-sub">स्पेशल छेना मिठाई</span></div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- CENTER: BHOJAN THALI (SADA THALI) -->
+        <section class="card thali-card">
+            <div class="banner-wrap">
+Use code with caution.
+🍽️ भोजन थाली (Sada Thali)
+₹70 / प्लेट
+भरपेट सादा भोजन थाली (70 Rs Plate)
+🔴 नॉन-वेज (Non-Veg)
+
+### इस डिज़ाइन में क्या-क्या है:
+1. **Top Big Heading:** सबसे ऊपर बड़े और बोल्ड अक्षरों में **WELCOME ERA SWEETS AND FAST FOOD** लिखा है, जिसमें लाल (Crimson Red), केसरिया (Saffron Orange) और सुनहरे (Gold) रंग का आकर्षक कलर कॉम्बिनेशन है।
+2. **Left – Center – Right सेटअप:** 
+   - **Left (हरा थीम):** 1 से 10 तक सभी शाकाहारी आइटम (`Samosa`, `Bhajiya`, `Poha`, `Puri Chola`, `Aloo Chap`, `Bread Chap`, `Gulab Jamun`, `Gujiya`, `Barfi`, `Chena`)।
+   - **Center (केसरिया/गोल्ड थीम):** **भोजन थाली (Sada Thali)** के सभी 7 आइटम (`Chawal`, `Dal`, `Sabji`, `Achar`, `Papad`, `Salad`, `3 Roti`) और नीचे बड़ा **₹70 / प्लेट** बैज।
+   - **Right (लाल थीम):** सभी नॉन-वेज आइटम (`Leg Piece`, `Kaleji`, `Pathri`, `Pachoni`, `Seekh Kabab`, `Fish Fry`, `Chicken`)।
+3. **फोटो और विज़ुअल्स:** तीनों बॉक्स के ऊपर असली भोजन की फोटो लगाई गई है और **हर एक आइटम के सामने उसकी रंगीन फोटो/आइकन** दी गई है ताकि ग्राहक को मोबाइल पर मेनू देखते ही हर चीज़ साफ समझ आए।
+
+<FollowUp>
+क्या आप चाहते हैं कि मैं इसमें:
+
+* **बाकी सभी आइटम्स के रेट (Price)** भी जोड़ दूँ
+* नीचे **दुकान का पता (Address), मोबाइल नंबर** या **ऑनलाइन ऑर्डर / WhatsApp बटन** लगा दूँ
+* इसे **सीधे डाउनलोड करने लायक `.html` फ़ाइल** के रूप में बनाकर दे दूँ
+
+बताइए, मैं तुरंत कर दूँगा।
+</FollowUp>
